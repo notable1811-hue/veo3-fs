@@ -37,7 +37,7 @@ DUMP_RADIOS = """() => [...document.querySelectorAll('[role=radio],[role=tab]')]
                 on: e.getAttribute('aria-checked')==='true'
                     || e.getAttribute('aria-selected')==='true'}))"""
 CHIP_TEXT = """() => {const b=[...document.querySelectorAll('button,[role=button]')].find(e=>
-    /cài đặt|Settings trigger/i.test(e.getAttribute('aria-label')||''));
+    /kích hoạt cài đặt|Settings trigger/i.test(e.getAttribute('aria-label')||''));
     return b ? (b.innerText||'').trim().replace(/\\s+/g,' ') : null;}"""
 HTML_LANG = "() => document.documentElement.lang || ''"
 
