@@ -1,0 +1,17 @@
+streamlit
+playwright
+python-dotenv
+moviepy
+pillow
+# Khong dung ban GUI: watermark.py chi xu ly mang numpy, khong goi cv2.imshow.
+# Ban headless nhe hon ~70MB va bo phu thuoc GUI cua Windows.
+opencv-python-headless
+numpy
+imageio-ffmpeg
+# Tab Voice: viết kịch bản (Gemini) + đọc thành giọng (TTS)
+google-genai>=3.0.0
+edge-tts
+google-cloud-texttospeech
+
+# LUU Y: file nay khong pin version, chi de cai nhanh khi phat trien.
+# Ban phat hanh cho nhom PHAI dung build/requirements.lock.txt (da pin day du).

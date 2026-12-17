@@ -1,0 +1,267 @@
+============================================================
+ VEO3 FS - HƯỚNG DẪN CÀI VÀ DÙNG
+ Bản portable: KHÔNG cần cài Python, giải nén là chạy.
+============================================================
+
+
+── 1. CÀI ĐẶT (làm 1 lần, khoảng 3 phút) ───────────────────
+
+ 1.1  Tải file ZIP từ link Google Drive được gửi.
+
+      Drive sẽ hiện cảnh báo:
+          "Google Drive can't scan this file for viruses"
+      → CỨ BẤM  "Download anyway".
+      Đây là chuyện bình thường với mọi file lớn hơn 100 MB,
+      không phải file có vấn đề.
+
+ 1.2  BỎ CHẶN file ZIP — LÀM TRƯỚC KHI GIẢI NÉN:
+
+          Chuột phải file ZIP  →  Properties
+          →  ở dưới cùng, tick vào ô  Unblock
+          →  bấm  OK
+
+      ⚠ ĐỪNG BỎ QUA BƯỚC NÀY. Windows đánh dấu mọi file tải từ
+      mạng về; dấu này lây sang toàn bộ file khi giải nén và sẽ
+      chặn VEO3.bat MỖI LẦN bạn chạy app. Bỏ chặn ở bước này là
+      xong một lần cho mãi mãi. Nếu đã lỡ giải nén rồi thì xoá
+      thư mục vừa giải nén đi, làm lại từ bước này.
+
+ 1.3  Giải nén thẳng ra ổ C:
+
+          Chuột phải file ZIP  →  Extract All...
+          →  ở ô đường dẫn, XOÁ HẾT dòng Windows điền sẵn,
+             gõ đúng hai ký tự:      C:\
+          →  bấm  Extract
+
+      Xong sẽ có thư mục   C:\VEO3-FS   là đúng.
+
+      ⚠ Phải xoá hết ô đường dẫn rồi gõ C:\ — nếu để nguyên
+      dòng Windows điền sẵn, bạn sẽ nhận được thư mục lồng
+      trong thư mục, đường dẫn rất dài và app dễ lỗi.
+
+      ⚠ Cũng vì lý do đó, đừng giải nén vào Desktop hay
+      Downloads. Bên trong có hàng nghìn file lồng sâu, để
+      đường dẫn dài quá 260 ký tự là Windows lỗi giải nén.
+
+ 1.4  Cài Google Chrome nếu máy chưa có:
+          https://www.google.com/chrome/
+      App cần Chrome THẬT để đăng nhập và điều khiển Google Flow.
+
+ 1.5  Nhấp đúp vào file  VEO3.bat   (CHỈ LÀM MỘT LẦN DUY NHẤT)
+
+      Làm đúng bước 1.2 thì thường chạy thẳng luôn.
+      Nếu vẫn hiện bảng xanh "Windows protected your PC"
+      → bấm "More info" → "Run anyway".
+      (File này do nhóm mình tự tạo nên chưa có chữ ký số.)
+
+      Một cửa sổ đen chớp lên rồi tự tắt — đúng rồi, không
+      phải lỗi. Sau đó:
+
+        • Trên Desktop xuất hiện icon  VEO3 FS  (ô vuông xanh
+          chữ V3 trắng).
+        • Cửa sổ app hiện ra sau khoảng 15 giây.
+
+      TỪ LẦN SAU CHỈ CẦN BẤM ICON, không mở lại file .bat nữa.
+
+
+── 2. CHẠY HẰNG NGÀY ────────────────────────────────────────
+
+ Nhấp đúp icon  VEO3 FS  trên Desktop.
+
+ Chờ khoảng 10–15 giây (lần đầu trong ngày lâu hơn) → hiện
+ một cửa sổ ứng dụng riêng. Không có thanh địa chỉ, không có
+ tab — dùng như mọi phần mềm khác trên máy.
+
+ • MUỐN TẮT APP: đóng cửa sổ app (nút ✕ góc trên bên phải).
+   Mọi thứ chạy nền tự tắt theo, không sót gì.
+
+ • Đừng đóng cửa sổ app khi đang tạo ảnh/video dở — sẽ mất
+   kết quả đang chạy VÀ mất credit đã tiêu.
+
+ • Cửa sổ Chrome mà app tự bật lên để đăng nhập Google Flow
+   (bước 3) là cửa sổ KHÁC. Đóng nó không tắt app.
+
+
+── 3. ĐĂNG NHẬP LẦN ĐẦU ─────────────────────────────────────
+
+ Ở thanh bên trái (sidebar):
+   1) Chọn tên user của bạn
+   2) Bấm nút đăng nhập → một cửa sổ Chrome bật lên
+   3) Đăng nhập bằng TÀI KHOẢN GOOGLE CỦA CHÍNH BẠN
+   4) Quay lại app, bấm nút xác nhận đã đăng nhập
+
+ Phiên đăng nhập được lưu trong thư mục  profiles\<tên bạn>\
+ ngay trên máy bạn, lần sau không phải đăng nhập lại.
+
+ ⚠ KHÔNG gửi thư mục profiles\ cho ai — nó chứa phiên đăng
+   nhập Google của bạn, ai có nó là vào được tài khoản bạn.
+
+
+── 4. API KEY (tuỳ chọn, chỉ ảnh hưởng Tab 3) ───────────────
+
+ Tab 3 (Giọng đọc) DÙNG ĐƯỢC NGAY mà không cần key:
+ tự gõ kịch bản tiếng Thái → đọc bằng edge-tts (miễn phí).
+
+ Nếu muốn app TỰ VIẾT kịch bản quảng cáo tiếng Thái và tự
+ dịch sang tiếng Việt, bạn cần key Gemini riêng:
+
+   1) Vào  https://aistudio.google.com/apikey  → tạo key (miễn phí)
+   2) Mở file  .env  trong thư mục app bằng Notepad
+   3) Tìm dòng   GEMINI_API_KEY=
+      dán key vào ngay sau dấu = (không có dấu nháy)
+   4) Lưu file, tắt app và mở lại
+
+ ⚠ Key là của riêng bạn, đừng chia sẻ hay chụp màn hình gửi ai.
+
+
+── 5. LƯU Ý KHI DÙNG ────────────────────────────────────────
+
+ • Mỗi lần tạo ảnh (Tab 1) hoặc tạo video (Tab 2) đều TỐN
+   CREDIT FLOW THẬT của tài khoản Google bạn đang đăng nhập.
+   Cân nhắc trước khi bấm, nhất là khi tạo hàng loạt 4 cái.
+
+ • Video mất khoảng 2 phút mỗi cái. Cứ để app chạy, đừng bấm
+   F5 hay bấm lại nút — sẽ mất kết quả đang chạy dở.
+
+ • Bấm F5 / tải lại trang là MẤT hết ảnh video đang hiện trên
+   màn hình (nhưng file vẫn còn trong outputs\). Mỗi tab có
+   mục "Mở từ thư viện" để nạp lại thành quả.
+
+ • Thành phẩm nằm trong thư mục  outputs\
+   File có đuôi  _wm.png / _wm.mp4  là bản GỐC còn watermark,
+   giữ lại để đối chiếu — bản chính là file không có _wm.
+
+ ⚠ Đây là công cụ NỘI BỘ, tự động hoá giao diện web của Google
+   Flow. Google không hỗ trợ chính thức cách dùng này và CÓ RỦI
+   RO KHOÁ TÀI KHOẢN. Không chia sẻ app này ra ngoài nhóm.
+
+
+── 6. TAB 4 — ĐĂNG BÀI FACEBOOK ─────────────────────────────
+
+ Tab 4 đăng video đã làm xong lên các Page Facebook, kèm nút
+ "Gửi tin nhắn" dưới bài.
+
+ ⚠ ĐỌC KỸ Ô CẢNH BÁO Ở ĐẦU TAB 4 TRƯỚC KHI DÙNG. Đăng bài tự
+   động rủi ro hơn HẲN việc tạo ảnh/video: Facebook chủ động
+   phát hiện và có thể bắt xác minh, khoá tài khoản hoặc lấy
+   mất quyền quản lý Page. Đăng chừng mực, đừng đăng dồn dập.
+
+ 6.1  Khai báo tài khoản Facebook
+
+      Mở file  .env  bằng Notepad, tìm dòng:
+
+          FB_ACCOUNTS=FB1,FB2
+
+      Đổi thành tên bạn dễ nhớ, ví dụ  FB_ACCOUNTS=Shop1,Shop2
+      Mỗi tên là MỘT tài khoản Facebook, có hồ sơ đăng nhập
+      riêng trong  profiles\fb_<tên>\  . Lưu file rồi mở lại app.
+
+      ⚠ Đây là tài khoản FACEBOOK, khác hẳn danh sách user ở
+        dòng VEO3_USERS (tài khoản Google của Tab 1–2).
+
+ 6.2  Đăng nhập Facebook (làm 1 lần cho mỗi tài khoản)
+
+      Cách nên dùng — đăng nhập tay:
+        1) Chọn tài khoản ở đầu Tab 4
+        2) Bấm "Mở & đăng nhập Facebook" → cửa sổ Chrome bật lên
+        3) Đăng nhập như bình thường
+        4) Quay lại app, bấm "Kiểm tra đăng nhập"
+
+      Cách còn lại — dán cookie (mục "Đăng nhập bằng cookie"):
+      chỉ dùng khi không đăng nhập tay được. Cookie lấy từ MÁY
+      KHÁC rất hay bị Facebook hỏi xác minh vì khác thiết bị;
+      gặp vậy thì xử lý ngay trong cửa sổ Chrome app vừa mở.
+
+ 6.3  Chọn Page và viết nội dung
+
+      Bấm "Nạp danh sách Page" (mất một lúc nếu bạn quản lý
+      nhiều Page), rồi tick các Page muốn đăng.
+
+      Phần caption: app cho Gemini XEM ảnh/video bạn chọn rồi
+      tự viết. Ô "Thông tin sản phẩm" để bạn ghi thứ nhìn không
+      ra — giá, size, chất liệu, khuyến mãi. Không ghi thì
+      caption sẽ KHÔNG nhắc tới những thứ đó (app không cho
+      Gemini bịa giá hay ưu đãi).
+
+ 6.4  Nút "Gửi tin nhắn"
+
+      Để nguyên dấu tick là bài đăng ra có nút nhắn tin thật.
+
+      ⚠ Nếu Facebook không cho gắn nút, app sẽ BÁO LỖI VÀ KHÔNG
+        ĐĂNG. Đây là CỐ Ý, không phải app hỏng: thà không đăng
+        còn hơn đăng ra bài thiếu nút mà bạn không biết. Gặp
+        vậy thì thử lại sau vài phút, hoặc bỏ tick — khi bỏ
+        tick app chèn link nhắn tin vào cuối caption thay thế.
+
+ 6.5  Cột "Đường đăng" trong bảng "Đã đăng trong phiên này"
+
+      App có hai đường đăng, tự chọn lấy:
+        • "Business Suite"  — đường chính.
+        • "Trang Facebook (dự phòng)" — đường chính gặp trục
+          trặc nên app đã tự đăng lại bằng cách khác.
+      Thấy dòng nào cũng là bài ĐÃ LÊN THẬT, không phải lỗi.
+
+      ⚠ Nếu app báo "không thấy xác nhận đăng": hãy MỞ PAGE
+        KIỂM TRA trước khi bấm đăng lại — có trường hợp bài đã
+        lên rồi mà app chỉ không đọc được xác nhận, bấm lại là
+        thành hai bài trùng nhau.
+
+ 6.6  Đăng lỗi thì làm gì
+
+      App tự chụp màn hình lúc lỗi vào  outputs\debug\  — gửi
+      ảnh MỚI NHẤT trong đó cho người quản trị. Lỗi kiểu "không
+      tìm thấy nút ... trên giao diện Facebook" nghĩa là Facebook
+      vừa đổi giao diện, phải chờ bản vá.
+
+
+── 7. CẬP NHẬT BẢN MỚI ──────────────────────────────────────
+
+ Khi nhận file ZIP phiên bản mới:
+
+   0) Bỏ chặn file ZIP trước (chuột phải → Properties → tick
+      Unblock → OK) — giống hệt bước 1.2 ở trên.
+   1) Đổi tên thư mục CŨ  C:\VEO3-FS  thành  C:\VEO3-FS-cu
+      rồi giải nén bản mới ra  C:\  như bước 1.3.
+      (Thư mục trong ZIP luôn tên VEO3-FS, không đổi tên
+      trước thì bản mới sẽ đè lên bản cũ.)
+   2) Từ  C:\VEO3-FS-cu  copy 2 thứ này sang  C:\VEO3-FS :
+          .env            (cấu hình + API key của bạn)
+          profiles\       (phiên đăng nhập Google)
+      → khỏi phải đăng nhập và nhập key lại.
+   3) Nếu cần giữ thành phẩm cũ, copy luôn  outputs\
+   4) Chạy VEO3.bat trong C:\VEO3-FS. Chạy ổn rồi thì xoá
+      thư mục  C:\VEO3-FS-cu.
+
+ Icon VEO3 FS trên Desktop KHÔNG cần tạo lại: đường dẫn vẫn là
+ C:\VEO3-FS nên icon cũ trỏ thẳng vào bản mới.
+
+ Xem phiên bản đang dùng: mở file  VERSION
+
+
+── 8. GẶP LỖI THÌ LÀM GÌ ────────────────────────────────────
+
+ Bấm icon mà không thấy app hiện lên:
+   → Thường sẽ có một hộp thoại báo lỗi kèm đường dẫn file log.
+   → Mở  C:\VEO3-FS\logs\app.log  bằng Notepad, GỬI CẢ FILE
+     NÀY cho người quản trị (đừng chỉ chụp màn hình).
+   → Muốn xem lỗi ngay trên màn hình: chạy  VEO3-GO-LOI.bat
+     trong C:\VEO3-FS — bản này giữ lại cửa sổ đen để đọc lỗi.
+   → Nếu báo thiếu VCRUNTIME140.dll hoặc msvcp140.dll, cài:
+     https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+ Mất icon VEO3 FS trên Desktop:
+   → Mở  C:\VEO3-FS  rồi nhấp đúp  VEO3.bat  một lần, icon
+     được tạo lại ngay.
+
+ Đăng nhập mãi không được:
+   → Đóng HẾT cửa sổ Chrome đang mở rồi thử lại. App cần chiếm
+     riêng hồ sơ Chrome trong profiles\.
+
+ Bấm tạo ảnh/video mà báo lỗi:
+   → Thường do Google vừa đổi giao diện Flow. App tự chụp màn
+     hình lỗi vào  outputs\debug\  — gửi ảnh mới nhất trong đó
+     cho người quản trị để vá.
+
+ App chạy ngày càng chậm / hết ổ cứng:
+   → Tắt app, xoá thư mục  outputs\_uploads\  (chỉ là file tạm).
+     KHÔNG xoá profiles\ nếu không muốn đăng nhập lại.

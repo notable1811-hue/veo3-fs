@@ -1,0 +1,87 @@
+# Cấu hình Streamlit cho VEO3 FS.
+# runOnSave=false: app tự động hoá trình duyệt chạy hàng phút — rerun tự động
+# giữa chừng sẽ cắt ngang tác vụ. Sửa code thì bấm Rerun thủ công.
+
+[server]
+runOnSave = false
+maxUploadSize = 500
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+# "full" chỉ dành cho lúc PHÁT TRIỂN. Bản đóng gói bị build_portable.ps1 ghi đè
+# thành "none" — khách thuê không nên thấy traceback, họ có logs/app.log để gửi.
+showErrorDetails = "full"
+
+# ---------------------------------------------------------------- Giao diện
+# Khoá dùng chung ở [theme]; MÀU tách sang [theme.light]/[theme.dark]. Bắt buộc
+# khai báo CẢ HAI thì Streamlit mới hiện nút chuyển sáng/tối trong menu ⋮ —
+# chỉ có mỗi [theme] là app bị khoá cứng vào một chế độ.
+[theme]
+# Font tải từ Google Fonts. App vốn đã bắt buộc có mạng (điều khiển Flow) nên
+# chấp nhận được; tải hỏng thì Streamlit tự lùi về sans-serif hệ thống.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+baseFontSize = 15
+baseFontWeight = 400
+headingFontSizes = ["30px", "24px", "19px", "16px", "14px", "13px"]
+headingFontWeights = [600, 600, 600, 600, 500, 500]
+
+baseRadius = "8px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+
+[theme.light]
+primaryColor = "#1F6F5C"              # xanh rêu — khớp logo V3, đủ tối cho chữ trắng
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F5F3"
+textColor = "#1C1C1C"
+borderColor = "#E3E6E3"
+linkColor = "#1F6F5C"
+codeBackgroundColor = "#F4F5F3"
+codeTextColor = "#1F6F5C"
+
+greenColor = "#1F6F5C"
+redColor = "#C0392B"
+orangeColor = "#B7791F"
+yellowColor = "#B7791F"
+blueColor = "#2B6CB0"
+violetColor = "#6B46C1"
+grayColor = "#6B7280"
+
+[theme.light.sidebar]
+backgroundColor = "#F7F8F7"           # nhạt hơn main một bậc
+secondaryBackgroundColor = "#ECEFEC"
+textColor = "#1C1C1C"
+borderColor = "#E3E6E3"
+primaryColor = "#1F6F5C"
+
+[theme.dark]
+primaryColor = "#3DBE9B"              # sáng lên để chữ trắng trên nút vẫn đọc được
+backgroundColor = "#14171A"
+secondaryBackgroundColor = "#1D2125"
+textColor = "#E6EAE8"
+borderColor = "#2C3238"
+linkColor = "#3DBE9B"
+codeBackgroundColor = "#1D2125"
+codeTextColor = "#3DBE9B"
+
+greenColor = "#3DBE9B"
+redColor = "#F87171"
+orangeColor = "#FBBF24"
+yellowColor = "#FBBF24"
+blueColor = "#60A5FA"
+violetColor = "#A78BFA"
+grayColor = "#9CA3AF"
+
+[theme.dark.sidebar]
+# Ở nền tối, panel phụ phải SÁNG hơn nền chính mới nổi lên như một lớp riêng —
+# ngược với nền sáng, nơi sidebar tối hơn main.
+backgroundColor = "#1A1E22"
+secondaryBackgroundColor = "#242A2F"
+textColor = "#E6EAE8"
+borderColor = "#2C3238"
+primaryColor = "#3DBE9B"

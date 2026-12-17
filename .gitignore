@@ -1,0 +1,41 @@
+# API key ca nhan - KHONG BAO GIO commit
+.env
+
+# Ban quyen: khoa RIENG cua nguoi ban (ai co la tu phat hanh duoc license) va
+# file license cua tung khach. Ca hai deu KHONG BAO GIO commit.
+*private*.key
+license.key
+
+# Prompt hay dung nguoi dung tu luu - du lieu rieng cua tung may
+saved_prompts.json
+
+# Moi truong ao Python
+.venv/
+__pycache__/
+*.pyc
+
+# Profile Chromium dang nhap Flow theo tung user - chua cookie/phien, KHONG commit
+profiles/
+
+# File thanh pham tam
+outputs/
+*.mp4
+
+# Do launcher.py sinh ra luc chay: log + cong dang dung, ho so Chrome cua cua so app
+logs/
+runtime/
+*.lnk
+
+# Ban dong goi phat hanh (sinh lai bang build/build_portable.ps1)
+dist/
+build/_cache/
+*.zip
+
+# Script do UI / anh chup / du lieu Page that - KHONG dua len repo cong khai
+scratchpad/
+.vscode/
+# Cong cu phat hanh license - khong dua len repo
+tools/make_license.py
+# Duong ham Cloudflare (tai rieng tren may chay app)
+cloudflared*.exe
+
