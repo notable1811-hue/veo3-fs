@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash(python *)",
+      "Bash(python.exe *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(ls*)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(grep *)",
+      "Bash(rm tools/flow_watch/_scratch/*)",
+      "PowerShell(python *)",
+      "PowerShell(git status*)",
+      "PowerShell(git diff*)",
+      "PowerShell(git log*)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git checkout*)",
+      "Bash(git switch*)",
+      "Bash(git merge*)",
+      "Bash(git rebase*)",
+      "Bash(git reset*)",
+      "Bash(git branch*)",
+      "Bash(git worktree*)",
+      "Bash(git stash*)",
+      "Bash(rm -rf*)",
+      "PowerShell(git push*)",
+      "PowerShell(git checkout*)",
+      "PowerShell(git switch*)",
+      "PowerShell(git merge*)",
+      "PowerShell(git reset*)",
+      "PowerShell(git branch*)",
+      "PowerShell(Stop-Process*)",
+      "WebFetch",
+      "WebSearch",
+      "Agent"
+    ]
+  }
+}

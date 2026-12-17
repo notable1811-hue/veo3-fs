@@ -39,3 +39,7 @@ tools/make_license.py
 # Duong ham Cloudflare (tai rieng tren may chay app)
 cloudflared*.exe
 
+
+# Bao cao + trang thai cua agent theo doi Flow (tools/flow_watch)
+reports/
+tools/flow_watch/_scratch/

@@ -33,6 +33,38 @@ def _license_badge(sb) -> None:
              help=f"Bản quyền có hiệu lực đến {res['expires']}")
 
 
+def _flow_watch_banner(sb) -> None:
+    """Kết quả lượt kiểm Flow tự động mỗi sáng (tools/flow_watch/watch.py).
+
+    Đọc `reports/flow-watch/status.json` — file nhỏ, đọc mỗi rerun không đáng kể.
+    Không có file (máy chưa cài bộ theo dõi, hay bản portable) thì không hiện gì.
+    """
+    import json
+    try:
+        st_ = json.loads((state.ROOT / "reports" / "flow-watch" / "status.json")
+                         .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    kind, when = st_.get("state"), st_.get("updated", "")
+    summary = (st_.get("summary_vi") or "").strip()
+    if kind == "pending_review":
+        sb.warning("Flow vừa thay đổi giao diện. Đã có bản sửa đang chờ duyệt — một số "
+                   "chức năng có thể lỗi cho tới khi bản sửa được áp dụng.",
+                   icon=":material/build:")
+        if summary:
+            sb.caption(summary)
+    elif kind in ("broken", "watch_error"):
+        sb.error("Lượt kiểm Flow sáng nay phát hiện thay đổi mà chưa sửa được — tạo "
+                 "ảnh/video có thể lỗi. Báo người quản lý app.",
+                 icon=":material/report:")
+        if summary:
+            sb.caption(summary)
+    elif kind in ("need_login", "skipped"):
+        sb.caption(f":material/info: Kiểm Flow tự động ({when}): {summary}")
+    elif kind == "ok":
+        sb.caption(f":material/verified: Đã kiểm Flow lúc {when} — bình thường.")
+
+
 def render() -> str:
     """Vẽ sidebar, trả về tên user đang chọn."""
     if state.ASSETS.joinpath("veo3.png").exists():
@@ -42,6 +74,7 @@ def render() -> str:
     sb.subheader("VEO3 FS")
     sb.caption(f"Phiên bản {state.VERSION}")
     _license_badge(sb)
+    _flow_watch_banner(sb)
 
     user = sb.selectbox(
         "Người dùng", state.USERS,

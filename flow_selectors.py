@@ -43,6 +43,11 @@ tiếng Việt.
 FLOW_URL = "https://flow.google.com/"
 FLOW_HOSTS = ("flow.google.com", "labs.google")
 LOGIN_URL = "https://accounts.google.com/"
+# Hết phiên thì Flow KHÔNG còn đá sang accounts.google.com mà về TRANG GIỚI THIỆU
+# ngay trên tên miền của nó: flow.google.com/about (nút "Create with Google Flow"
+# dẫn sang đăng nhập) — đo 17/12/2026. URL vẫn đúng tên miền nên phải loại theo
+# ĐƯỜNG DẪN, không thì app báo "đã sẵn sàng" rồi chết ở bước "Dự án mới".
+FLOW_LOGGED_OUT_PATHS = ("/about",)
 
 # --- Nhận biết đã đăng nhập hay chưa ------------------------------------------
 # Phần tử CHỈ xuất hiện khi ĐÃ đăng nhập vào Flow (ví dụ ô nhập prompt, avatar

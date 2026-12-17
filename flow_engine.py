@@ -2069,9 +2069,18 @@ def _is_flow_logged_in(url: str) -> bool:
     Ca thật 30/08/2026: Google dời Flow sang `flow.google.com`, hàm này vẫn tìm
     chuỗi "labs.google" nên trả False — người dùng đăng nhập rồi mà app một mực
     báo "chưa đăng nhập", bấm Kiểm tra bao nhiêu lần cũng vậy.
+
+    **Ca ngược lại, 17/12/2026:** hết phiên thì Flow về `flow.google.com/about`
+    (trang giới thiệu, CÙNG tên miền) thay vì accounts.google.com. Chỉ so tên miền
+    thì hàm trả True → sidebar khoe "đã sẵn sàng" trong khi mọi lượt chết ở bước
+    "Dự án mới" với câu đổ cho "Google đổi UI". Loại theo `S.FLOW_LOGGED_OUT_PATHS`.
     """
+    from urllib.parse import urlparse
     u = (url or "").lower()
-    return any(h in u for h in S.FLOW_HOSTS) and not _on_google_login(u)
+    if not any(h in u for h in S.FLOW_HOSTS) or _on_google_login(u):
+        return False
+    path = urlparse(u).path.rstrip("/")
+    return not any(path == p or path.startswith(p + "/") for p in S.FLOW_LOGGED_OUT_PATHS)
 
 
 def _close_agent_panel(page):
