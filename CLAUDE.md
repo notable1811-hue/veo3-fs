@@ -67,6 +67,11 @@ Hai engine (`flow_engine.FlowEngine`, `fb_engine.FBEngine`) khác hẳn nhau ở
   - **ĐỪNG gọi `close()` đồng bộ trên engine chết** — nó chờ `fut.result(timeout=30)`, treo giao diện tới 30 giây. Dùng `mark_dead()` rồi đẩy `close()` sang luồng nền.
   - `show_flow_error()` xếp `BrowserGoneError` **trước** `NeedLoginError`, cả hai trước `FlowError` — đều là lớp con của nhau.
 
+#### Flow ĐỔI TRANG CHỦ 18/12/2026 — nút "Dự án mới" chui vào tab "Dự án" (A/B theo tài khoản)
+Đo trên phiên thật: **User1 (cũ) vẫn có nút "Dự án mới" ngay trên trang chủ; User2 nhận giao diện trang chủ MỚI** — thanh soạn "Bắt đầu tạo", các thẻ "Tạo hình ảnh/Tạo video…", và hai tab `spark Quy trình nhanh` / `grid_view Dự án`, **KHÔNG còn nút "Dự án mới" lộ sẵn**. Nút `add Dự án mới` chỉ render **SAU khi bấm tab "Dự án"** (`role=tab`, chữ "grid_view Dự án"). Hệ quả: User2 chết ngay ở `_open_new_project` ("Không tìm thấy nút 'Dự án mới'") cho cả luồng ảnh lẫn video, trong khi User1 chạy bình thường — cùng code, cùng ngôn ngữ (vi), nên dễ tưởng là lỗi nhất thời (đã dò lại 2 lần, tái hiện).
+- **Vá:** `_open_new_project` nếu không thấy nút trong 8s thì tìm tab `S.PROJECTS_TAB` (role=tab "Dự án"/"Projects"), bấm vào rồi tìm lại nút. Trang chủ cũ không có tab này nên nhánh bỏ qua êm — máy đang chạy tốt không bị ảnh hưởng. Selector `S.NEW_PROJECT_BUTTON` cũ khớp nguyên vì "Dự án mới" vẫn là chuỗi con của "add Dự án mới".
+- Kiểm bằng probe (không tốn credit): sau khi vá, **cả User1 lẫn User2 đều 25/25 bước `ok`**.
+
 ### CHẾ ĐỘ MEDIA (Hình ảnh ↔ Video) — TỒN TẠI DAI DẲNG, phải ép mỗi luồng
 Thanh compose dùng chung một chế độ media và **Flow NHỚ nó qua các dự án/phiên** — tạo video xong rồi tạo ảnh sẽ ra... video nếu không ép lại. **Cả hai luồng gọi `_ensure_media_mode(page, want_video)`** ở đầu: TẮT chế độ Tác nhân (`_video_turn_off_agent`) → mở chip popover (`_open_gen_popover`) → chọn tab "Hình ảnh"/"Video", rồi ĐỂ POPOVER MỞ cho caller đặt tiếp (model/khung hình…). Đừng bỏ bước này — chỗ từng gây bug "tạo ảnh ra video".
 
