@@ -74,6 +74,15 @@ NEW_PROJECT_BUTTON = [
     "button:has-text('New project')",
 ]
 
+# Giao diện trang chủ MỚI (A/B, đo 18/12/2026 trên User2): không còn nút "Dự án
+# mới" ngay trên trang chủ. Nút đó chỉ xuất hiện SAU khi mở tab "Dự án"/"Projects"
+# (role=tab, chữ "grid_view Dự án"). Trang chủ cũ của User1 vẫn có nút trực tiếp.
+PROJECTS_TAB = [
+    "role=tab[name=/Dự án|Projects/i]",
+    "[role='tab']:has-text('Dự án')",
+    "[role='tab']:has-text('Projects')",
+]
+
 # Khi đã vào editor, URL chứa đoạn này.
 PROJECT_URL_PATTERN = r"/project/"
 

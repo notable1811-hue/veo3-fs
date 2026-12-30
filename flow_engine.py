@@ -849,7 +849,17 @@ class FlowEngine(ThreadedBrowser):
 
     def _open_new_project(self, page):
         """Bấm 'Dự án mới' và chờ vào editor (/project/...)."""
-        btn = _first_visible(page, S.NEW_PROJECT_BUTTON, timeout_ms=15_000)
+        btn = _first_visible(page, S.NEW_PROJECT_BUTTON, timeout_ms=8_000)
+        if btn is None:
+            # Giao diện trang chủ MỚI (A/B, đo 18/12/2026): nút 'Dự án mới' chỉ hiện
+            # SAU khi mở tab 'Dự án'/'Projects'. Trang chủ cũ thì không có tab này
+            # nên bước này bỏ qua êm, không ảnh hưởng máy đang chạy tốt.
+            tab = _first_visible(page, S.PROJECTS_TAB, timeout_ms=5_000)
+            if tab is not None:
+                _log("[flow] Trang chủ mới — mở tab 'Dự án' để tìm nút 'Dự án mới'.")
+                tab.click()
+                page.wait_for_timeout(2_000)
+                btn = _first_visible(page, S.NEW_PROJECT_BUTTON, timeout_ms=10_000)
         if btn is None:
             shot = self._screenshot("no_new_project")
             raise FlowError(_ui_changed_msg("nút 'Dự án mới'", shot))
