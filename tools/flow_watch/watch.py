@@ -1,4 +1,8 @@
-"""Điều phối agent theo dõi Flow — Task Scheduler gọi mỗi sáng (run_watch.bat).
+"""Điều phối agent theo dõi Flow — MỖI TUẦN MỘT LẦN (run_watch.bat).
+
+Task Scheduler thức dậy 7:00 mỗi ngày với `--every-days 7`: chỉ kiểm thật khi đã
+đủ 7 ngày từ lần KIỂM ĐƯỢC gần nhất (`state/last_check.json`). Tuần đó máy tắt hay
+app chiếm profile thì hôm sau tự kiểm bù, không phải chờ thêm một tuần.
 
 1. DÒ (không AI, không credit): `probe.py` cho từng profile watcher (VI + EN) và
    kiểm model Gemini. Bước hỏng thì dò lại một lần để loại lỗi nhất thời.
@@ -11,7 +15,7 @@
 
 Duyệt bản sửa: `python tools/flow_watch/approve.py` (gộp) hoặc `--reject`.
 
-    python tools/flow_watch/watch.py [--no-agent] [--profiles User1,User2]
+    python tools/flow_watch/watch.py [--no-agent] [--every-days 7] [--profiles User1,User2]
 """
 from __future__ import annotations
 
@@ -30,6 +34,7 @@ PY = ROOT / ".venv" / "Scripts" / "python.exe"
 REPORTS = ROOT / "reports" / "flow-watch"
 STATE = REPORTS / "state"
 STATUS = REPORTS / "status.json"
+LAST_CHECK = STATE / "last_check.json"
 LOCK = REPORTS / ".lock"
 WORKTREE = ROOT.parent / f"{ROOT.name}-flowwatch"
 AGENT_MD = ROOT / ".claude" / "agents" / "flow-watcher.md"
@@ -368,11 +373,20 @@ def prune_reports() -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-agent", action="store_true", help="chỉ dò + báo cáo")
+    ap.add_argument("--every-days", type=float, default=0,
+                    help="chỉ chạy nếu lần kiểm được gần nhất đã cách >= N ngày (0 = luôn chạy)")
     ap.add_argument("--profiles", default=os.environ.get("FLOW_WATCH_PROFILES",
                                                          "User1,User2"))
     args = ap.parse_args()
     profiles = [p.strip() for p in args.profiles.split(",") if p.strip()]
     STATE.mkdir(parents=True, exist_ok=True)
+    if args.every_days > 0:
+        last = (load_json(LAST_CHECK, {}) or {}).get("at", 0)
+        # Trừ 2 giờ: tác vụ hôm nay chạy sớm hơn tuần trước vài phút vẫn tính là đủ hạn.
+        if time.time() - last < args.every_days * 86400 - 2 * 3600:
+            log(f"Chưa tới hạn kiểm (lần gần nhất {time.strftime('%d/%m %H:%M', time.localtime(last))})"
+                f" — bỏ qua.")
+            return 0
 
     if LOCK.exists() and time.time() - LOCK.stat().st_mtime < 3 * 3600:
         log("Đang có lượt khác chạy — bỏ qua.")
@@ -410,6 +424,8 @@ def _run(profiles, no_agent: bool) -> int:
         login_note += f" Chưa kiểm được {', '.join(busy)} (app đang dùng)."
     checked = [p for p in profiles if p not in busy and p not in ana["need_login"]]
     agent = verify = None
+    if checked:
+        save_json(LAST_CHECK, {"at": time.time(), "profiles": checked})
 
     if not problems:
         save_baseline(results, gemini)
@@ -418,9 +434,10 @@ def _run(profiles, no_agent: bool) -> int:
                                  report=str(report),
                                  summary_vi="Lượt kiểm Flow chưa kiểm được user nào." + login_note)
         elif pending:
+            base = status.get("summary_base", status.get("summary_vi", ""))
             final = write_status(state="pending_review", branch=status["branch"],
                                  report=status.get("report", str(report)),
-                                 summary_vi=status.get("summary_vi", "") + login_note)
+                                 summary_base=base, summary_vi=base + login_note)
         else:
             final = write_status(state="ok", report=str(report),
                                  summary_vi="Flow không đổi, mọi bước chuẩn bị vẫn chạy." + login_note)
@@ -443,7 +460,7 @@ def _run(profiles, no_agent: bool) -> int:
         if commits and v_ok:
             save_baseline(verify, v_gem)
             final = write_status(state="pending_review", branch=branch, report=str(report),
-                                 summary_vi=summary + login_note)
+                                 summary_base=summary, summary_vi=summary + login_note)
         elif not commits and v_ok:
             # Không cần sửa (lỗi nhất thời / chỉ thêm model mà agent thấy không cần đụng).
             if not pending:

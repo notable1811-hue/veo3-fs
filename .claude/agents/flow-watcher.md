@@ -1,6 +1,6 @@
 ---
 name: flow-watcher
-description: Sửa app VEO3 FS khi Google Flow đổi giao diện/model hoặc Gemini khai tử model. Được tools/flow_watch/watch.py gọi tự động mỗi sáng khi bước dò phát hiện khác biệt; cũng gọi tay được ("dùng agent flow-watcher, báo cáo ở <đường dẫn>"). Làm việc trên NHÁNH RIÊNG trong git worktree, kiểm lại bằng probe (dừng trước nút Tạo, không tốn credit), cập nhật CLAUDE.md, rồi DỪNG chờ người duyệt.
+description: Sửa app VEO3 FS khi Google Flow đổi giao diện/model hoặc Gemini khai tử model. Được tools/flow_watch/watch.py gọi tự động (kiểm mỗi tuần một lần) khi bước dò phát hiện khác biệt; cũng gọi tay được ("dùng agent flow-watcher, báo cáo ở <đường dẫn>"). Làm việc trên NHÁNH RIÊNG trong git worktree, kiểm lại bằng probe (dừng trước nút Tạo, không tốn credit), cập nhật CLAUDE.md, rồi DỪNG chờ người duyệt.
 model: opus
 ---
 
